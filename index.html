@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bovision Annonsering — Wireframe</title>
+
+<!-- DESIGNSYSTEM -->
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="components.css">
+
+<style>
+  /* ─── LAYOUT ─────────────────────────────────────────── */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 var(--space-32); }
+  section { padding: var(--space-64) 0; }
+  section + section { border-top: 1px solid var(--border-greyscale-default); }
+
+  /* ─── TYPOGRAPHY OVERRIDES ───────────────────────────── */
+  h1 {
+    font-family: var(--font-family);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.15;
+    color: var(--text-title);
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-title);
+    line-height: 1.25;
+    margin: 0;
+  }
+  h3 {
+    font-size: var(--font-size-h6);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-title);
+    margin: 0;
+  }
+  p { color: var(--text-body); margin: 0; }
+
+  .eyebrow {
+    font-family: var(--font-family);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-label-primary);
+  }
+
+  /* ─── NAV ─────────────────────────────────────────────── */
+  nav {
+    background: var(--text-negative);
+    border-bottom: 1px solid var(--border-greyscale-default);
+    padding: var(--space-16) var(--space-32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-h6);
+    color: var(--surface-default);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: var(--space-24);
+    align-items: center;
+    font-size: var(--font-size-caption);
+    color: var(--text-body);
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: inherit;
+  }
+  .nav-links a:hover { color: var(--text-label-primary); }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  .hero {
+    background: var(--surface-darker);
+    color: var(--text-negative);
+    padding: var(--space-64) 0 var(--space-56);
+  }
+  .hero .eyebrow { color: var(--surface-secondary-default); margin-bottom: var(--space-16); }
+  .hero h1 { color: var(--text-negative); max-width: 640px; margin-bottom: var(--space-16); }
+  .hero-lead {
+    color: rgba(255,255,255,0.65);
+    font-size: var(--font-size-h6);
+    max-width: 520px;
+    margin-bottom: var(--space-40);
+  }
+  .hero-btns { display: flex; gap: var(--space-12); align-items: center; flex-wrap: wrap; }
+
+  /* Outline-knapp (bara i hero på mörk bakgrund) */
+  .btn--outline-white {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-h6);
+    height: 44px;
+    padding: 0 var(--space-24);
+    border-radius: var(--radius-xs);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: var(--text-negative);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn--outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.07); }
+
+  /* ─── DEMOGRAFISEKTION ───────────────────────────────── */
+  .demo-section { background: var(--surface-subtle); }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-48);
+    align-items: center;
+  }
+  @media (max-width: 680px) { .demo-grid { grid-template-columns: 1fr; } }
+  .demo-text h2 { margin-bottom: var(--space-12); }
+  .demo-text p { max-width: 380px; }
+  .demo-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+  .demo-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .demo-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .demo-stat-label {
+    font-size: var(--font-size-label);
+    color: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .demo-stat-num {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-title);
+  }
+  .demo-bar-wrap {
+    height: 5px;
+    background: var(--border-greyscale-default);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .demo-bar {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--surface-default);
+  }
+  .demo-bar--accent { background: var(--surface-accent-default); }
+  .demo-bar--age { background: var(--surface-secondary-default); }
+
+  /* ─── SECTION HEADER ─────────────────────────────────── */
+  .section-header { margin-bottom: var(--space-40); }
+  .section-header h2 { margin-top: var(--space-8); margin-bottom: var(--space-12); }
+  .section-header p { max-width: 520px; }
+
+  /* ─── FORMAT TABS (filter) ───────────────────────────── */
+  .filter-tabs { display: flex; gap: var(--space-8); margin-bottom: var(--space-32); flex-wrap: wrap; }
+  .filter-tab {
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--border-greyscale-darker);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-medium);
+    font-family: var(--font-family);
+    background: var(--text-negative);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-tab.active {
+    background: var(--surface-default);
+    color: var(--text-negative);
+    border-color: var(--surface-default);
+  }
+
+  /* ─── FORMAT PLACEMENT GROUPS ────────────────────────── */
+  .placement-group { margin-bottom: var(--space-48); }
+  .placement-group + .placement-group { margin-top: var(--space-48); }
+  .placement-label {
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0;
+    color: var(--text-title);
+    margin-bottom: var(--space-16);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--border-greyscale-default);
+  }
+
+  /* ─── FORMAT CARDS ────────────────────────────────────── */
+  .format-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-16);
+    margin-top: var(--space-16);
+  }
+  .fcard {
+    background: var(--text-negative);
+    border: 1px solid var(--border-greyscale-default);
+    border-radius: var(--radius-s);
+    padding: var(--space-24);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  .fcard:hover {
+    border-color: var(--border-default);
+    box-shadow: 0 4px 20px rgba(9,62,120,0.1);
+  }
+  .fcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+  .fcard-name {
+    font-size: var(--font-size-h6);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-title);
+  }
+  .fcard-desc {
+    font-size: var(--font-size-label);
+    color: var(--text-body);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .fcard-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+  }
+  .fcard-spec { font-size: var(--font-size-label); color: var(--text-caption); }
+  .fcard-spec strong { color: var(--text-subtitle); font-weight: var(--font-weight-medium); }
+  .fcard-illustration {
+    width: 100%;
+    height: 160px;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background: var(--surface-greyscale-darker);
+    margin-bottom: var(--space-4);
+  }
+  .fcard-illustration--img {
+    height: 160px;
+  }
+  .fcard-illustration svg { width: 100%; height: 100%; }
+  .fcard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  /* Format-type badges — använder badge-systemet */
+  .type-display   { background: var(--surface-subtle);           color: var(--text-label-primary); }
+  .type-native    { background: var(--surface-success-subtle);   color: var(--text-label-success); }
+  .type-newsletter{ background: var(--surface-warning-subtle);   color: var(--text-label-warning); }
+
+  .format-type {
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-xxs);
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  /* Knapparna i korten — återanvänder .btn men override width */
+  .fcard-actions .btn { width: 100%; justify-content: center; font-size: var(--font-size-label); height: 38px; }
+
+  /* ─── MODAL ──────────────────────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7,43,84,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-24);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--text-negative);
+    border-radius: var(--radius-m);
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+  }
+  .modal-close {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    background: var(--surface-greyscale-default);
+    border: 1px solid var(--border-greyscale-default);
+    border-radius: var(--radius-pill);
+    width: 36px;
+    height: 36px;
+    font-size: var(--font-size-body);
+    cursor: pointer;
+    color: var(--text-title);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: var(--border-greyscale-darker); }
+
+  .modal-carousel {
+    position: relative;
+    background: var(--surface-greyscale-default);
+    border-radius: var(--radius-m) 0 0 var(--radius-m);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-40) var(--space-56) var(--space-48);
+    min-height: 360px;
+  }
+  .carousel-track { position: relative; width: 100%; height: 420px; }
+  .carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .carousel-slide.active { opacity: 1; pointer-events: auto; }
+  .carousel-img-wrap { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+  .carousel-img-wrap img {
+    max-width: 100%;
+    display: block;
+    border-radius: var(--radius-s);
+    object-fit: contain;
+    max-height: 420px;
+  }
+  .carousel-img-wrap.is-mobile img { max-width: 240px; max-height: 420px; }
+  .modal-placeholder {
+    width: 100%;
+    aspect-ratio: 16/10;
+    background: var(--border-greyscale-default);
+    border: 1.5px dashed var(--border-greyscale-darker);
+    border-radius: var(--radius-s);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-label);
+    color: var(--text-caption);
+    text-align: center;
+    padding: var(--space-12);
+    font-family: 'Courier New', monospace;
+  }
+  .modal-placeholder--mobile { aspect-ratio: 9/16; max-width: 240px; margin: 0 auto; }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--text-negative);
+    border: 1px solid var(--border-greyscale-darker);
+    border-radius: var(--radius-pill);
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text-title);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    z-index: 2;
+  }
+  .carousel-btn:hover { background: var(--surface-greyscale-darker); }
+  .carousel-prev { left: var(--space-12); }
+  .carousel-next { right: var(--space-12); }
+  .carousel-dots { display: flex; gap: var(--space-8); margin-top: var(--space-24); }
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: var(--border-greyscale-darker);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s;
+  }
+  .carousel-dot.active { background: var(--surface-default); }
+
+  .modal-info {
+    padding: var(--space-40) var(--space-40) var(--space-32);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    border-left: 1px solid var(--border-greyscale-default);
+  }
+
+  @media (max-width: 680px) {
+    .format-card-grid { gap: 16px; }
+    .modal-overlay { padding: var(--space-16); align-items: flex-end; }
+    .modal-box {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      max-height: 92vh;
+      border-radius: var(--radius-m) var(--radius-m) 0 0;
+    }
+    .modal-carousel {
+      border-radius: var(--radius-m) var(--radius-m) 0 0;
+    }
+    .carousel-img-wrap img { max-height: 260px; }
+    .carousel-img-wrap.is-mobile img { max-width: 130px; max-height: 260px; }
+    .modal-info {
+      border-left: none;
+      border-top: 1px solid var(--border-greyscale-default);
+      padding: var(--space-24);
+    }
+    .modal-info-top { padding-right: 0; }
+  }
+  .modal-info-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-right: var(--space-32);
+  }
+  .modal-info h3 { font-size: var(--font-size-h6); }
+  .modal-info p { font-size: var(--font-size-caption); line-height: 1.6; }
+  .format-specs { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-24); }
+  .format-spec-row { display: flex; gap: var(--space-8); font-size: var(--font-size-label); }
+  .spec-label { color: var(--text-caption); min-width: 80px; }
+  .spec-val { color: var(--text-title); font-weight: var(--font-weight-medium); }
+  .modal-cta {
+    display: flex;
+    text-decoration: none;
+    margin-top: auto;
+    width: 100%;
+  }
+
+  /* ─── AUDIENCE SECTION ───────────────────────────────── */
+  .audience-section { background: var(--surface-darker); }
+  .audience-section .eyebrow { color: var(--color-primary-300); }
+  .audience-section h2 { color: var(--text-negative); }
+  .audience-section p { color: rgba(255,255,255,0.6); }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    margin-top: var(--space-40);
+  }
+  .audience-cell { background: rgba(255,255,255,0.03); padding: var(--space-24); }
+  .audience-num {
+    font-size: 1.9rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-negative);
+    line-height: 1;
+    margin-bottom: var(--space-4);
+  }
+  .audience-label {
+    font-size: var(--font-size-label);
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .audience-sub {
+    font-size: var(--font-size-label);
+    color: rgba(255,255,255,0.55);
+    margin-top: var(--space-4);
+  }
+
+  /* ─── KÖNSFÖRDELNING ─────────────────────────────────── */
+  .gender-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-32);
+    margin-bottom: var(--space-40);
+    padding-bottom: var(--space-40);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .gender-side { display: flex; flex-direction: column; gap: var(--space-12); }
+  .gender-pct {
+    font-size: 3rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-negative);
+    line-height: 1;
+  }
+  .gender-label {
+    font-size: var(--font-size-label);
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .gender-bar-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    gap: 2px;
+  }
+  .gender-bar-men {
+    background: var(--color-primary-300);
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  }
+  .gender-bar-women {
+    background: var(--color-accent-500);
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    flex: 1;
+  }
+
+  /* ─── LOGO STRIP ─────────────────────────────────────── */
+  .logos-strip {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-greyscale-default);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    margin-top: var(--space-32);
+  }
+  .logo-cell {
+    flex: 1;
+    padding: var(--space-24);
+    border-right: 1px solid var(--border-greyscale-default);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--text-negative);
+  }
+  .logo-cell:last-child { border-right: none; }
+  .logo-placeholder {
+    height: 28px;
+    background: var(--border-greyscale-default);
+    border-radius: var(--radius-xxs);
+    width: 80px;
+  }
+
+  /* ─── FORM SECTION ───────────────────────────────────── */
+  .form-section { background: var(--color-primary-900); }
+  .form-section .eyebrow { color: var(--surface-secondary-default); }
+  .form-section h2,
+  .form-section p { color: var(--text-negative); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-48); align-items: start; }
+  @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-left h2 { margin-top: 0; margin-bottom: var(--space-16); }
+  .form-heading { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+  .form-heading-orange { color: var(--surface-secondary-default); }
+  .form-left p { margin-bottom: var(--space-24); }
+  .form-promise {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: var(--font-size-label);
+    color: rgba(252,252,252,0.6);
+    margin-top: var(--space-16);
+  }
+  .form-promise::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-success-default);
+    flex-shrink: 0;
+  }
+  .form-right {
+    background: var(--text-negative);
+    border-radius: var(--radius-s);
+    padding: var(--space-32) var(--space-32) var(--space-24);
+  }
+  .field { margin-bottom: var(--space-24); }
+  .field label {
+    display: block;
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-4);
+    color: var(--text-title);
+    font-family: var(--font-family);
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: var(--space-12) var(--space-16);
+    border: 1px solid var(--border-greyscale-darker);
+    border-radius: var(--radius-xs);
+    font-size: var(--font-size-caption);
+    background: var(--text-negative);
+    color: var(--text-title);
+    appearance: none;
+    font-family: var(--font-family);
+    transition: border-color 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--border-default);
+  }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .field input::placeholder { color: var(--text-disabled); }
+  .field select option { background: var(--text-negative); color: var(--text-title); }
+  .format-checkboxes { display: flex; flex-direction: column; gap: var(--space-8); }
+  .format-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: var(--font-size-caption);
+    color: var(--text-body);
+    cursor: pointer;
+  }
+  .format-checkbox input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--surface-secondary-default);
+  }
+  .form-note {
+    font-size: var(--font-size-label);
+    color: rgba(252,252,252,0.5);
+    text-align: center;
+    margin-top: var(--space-12);
+  }
+
+  /* ─── WIREFRAME ANNOTATION ────────────────────────────── */
+  .wf-note {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    background: var(--surface-warning-subtle);
+    border: 1px solid var(--border-warning-lighter);
+    border-radius: var(--radius-xs);
+    font-size: var(--font-size-label);
+    padding: var(--space-4) var(--space-12);
+    color: var(--text-label-warning);
+    margin-top: var(--space-8);
+  }
+  .wf-note::before { content: "▲"; font-size: 0.65rem; }
+
+  /* ─── FOOTER ──────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border-greyscale-default);
+    padding: var(--space-24) var(--space-32);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-label);
+    color: var(--text-caption);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Bovision</span>
+  <div class="nav-links">
+    <a href="#format">Annonsformat</a>
+    <a href="#offert">Begär offert</a>
+    <button class="btn btn--primary btn--sm">Begär offert</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <p class="eyebrow">Annonsera på Bovision</p>
+    <h1>Nå köpklara bostadsköpare i rätt ögonblick</h1>
+    <p class="hero-lead">Bovision samlar Sveriges mest engagerade bostadsintresserade — synlig reklam, relevant kontext, mätbart resultat.</p>
+    <div class="hero-btns">
+      <a href="#offert" class="btn btn--cta btn--lg">Begär offert</a>
+      <a href="#format" class="btn--outline-white">Se annonsformat</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="format-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Stäng">✕</button>
+    <div class="modal-carousel">
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide" id="carousel-slide-0">
+          <div class="carousel-img-wrap" id="carousel-img-0"></div>
+        </div>
+        <div class="carousel-slide" id="carousel-slide-1">
+          <div class="carousel-img-wrap" id="carousel-img-1"></div>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="Föregående">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="carousel-btn carousel-next" id="carousel-next" aria-label="Nästa">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="carousel-dots">
+        <button class="carousel-dot active" data-slide="0" aria-label="Desktop"></button>
+        <button class="carousel-dot" data-slide="1" aria-label="Mobil"></button>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-info-top">
+        <h3 id="modal-title"></h3>
+        <span id="modal-badge" class="format-type"></span>
+      </div>
+      <p id="modal-desc"></p>
+      <div id="modal-specs" class="format-specs"></div>
+      <a href="#offert" class="btn btn--primary modal-cta" id="modal-cta" onclick="closeModal()">Begär offert</a>
+    </div>
+  </div>
+</div>
+
+<!-- FORMAT SECTION -->
+<section id="format">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Annonsformat</p>
+      <h2>Välj var du vill synas</h2>
+      <p>Klicka på ett format för att se hur annonsen ser ut på desktop och mobil.</p>
+    </div>
+    <div id="format-cards"></div>
+  </div>
+</section>
+
+<script>
+const svgs = {
+  toppbanner: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="4" y="4" width="72" height="13" rx="2" fill="#093e78"/><rect x="8" y="21" width="38" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="28" width="26" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="35" width="32" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="42" width="44" height="4" rx="1" fill="#d6d6d6"/></svg>`,
+  takeover: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="8" width="64" height="40" rx="2" fill="#093e78" opacity="0.92"/><rect x="24" y="18" width="32" height="5" rx="1" fill="white" opacity="0.75"/><rect x="28" y="26" width="24" height="3" rx="1" fill="white" opacity="0.5"/><rect x="30" y="34" width="20" height="5" rx="2" fill="#ff5e00" opacity="0.85"/></svg>`,
+  resultatlista: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="9" rx="1" fill="#d6d6d6"/><rect x="8" y="19" width="64" height="9" rx="1" fill="#093e78"/><rect x="8" y="31" width="64" height="9" rx="1" fill="#d6d6d6"/><rect x="8" y="43" width="64" height="9" rx="1" fill="#d6d6d6"/></svg>`,
+  sidobanner: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="8" width="42" height="5" rx="1" fill="#d6d6d6"/><rect x="8" y="16" width="38" height="5" rx="1" fill="#d6d6d6"/><rect x="8" y="24" width="42" height="5" rx="1" fill="#d6d6d6"/><rect x="8" y="32" width="34" height="5" rx="1" fill="#d6d6d6"/><rect x="8" y="40" width="40" height="5" rx="1" fill="#d6d6d6"/><rect x="56" y="8" width="16" height="40" rx="2" fill="#093e78"/></svg>`,
+  kartmarkor: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><line x1="4" y1="22" x2="76" y2="22" stroke="#d6d6d6" stroke-width="1"/><line x1="4" y1="38" x2="76" y2="38" stroke="#d6d6d6" stroke-width="1"/><line x1="30" y1="4" x2="30" y2="52" stroke="#d6d6d6" stroke-width="1"/><line x1="54" y1="4" x2="54" y2="52" stroke="#d6d6d6" stroke-width="1"/><rect x="31" y="24" width="18" height="10" rx="2" fill="#093e78"/><polygon points="40,36 36,42 44,42" fill="#093e78"/></svg>`,
+  modulStor: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="30" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="14" width="64" height="22" rx="2" fill="#093e78"/><rect x="8" y="40" width="28" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="47" width="42" height="4" rx="1" fill="#d6d6d6"/></svg>`,
+  modulMellan: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="14" width="30" height="22" rx="2" fill="#093e78"/><rect x="42" y="14" width="30" height="4" rx="1" fill="#d6d6d6"/><rect x="42" y="21" width="24" height="4" rx="1" fill="#d6d6d6"/><rect x="42" y="28" width="28" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="40" width="64" height="4" rx="1" fill="#d6d6d6"/></svg>`,
+  modulLiten: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="4" rx="1" fill="#d6d6d6"/><rect x="8" y="14" width="19" height="16" rx="2" fill="#093e78"/><rect x="31" y="14" width="19" height="16" rx="2" fill="#d6d6d6"/><rect x="54" y="14" width="18" height="16" rx="2" fill="#d6d6d6"/><rect x="8" y="34" width="19" height="16" rx="2" fill="#d6d6d6"/><rect x="31" y="34" width="19" height="16" rx="2" fill="#d6d6d6"/><rect x="54" y="34" width="18" height="16" rx="2" fill="#d6d6d6"/></svg>`,
+  native: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="18" rx="2" fill="#d6d6d6"/><rect x="11" y="10" width="28" height="12" rx="1" fill="#b0b0b0"/><rect x="43" y="11" width="26" height="3" rx="1" fill="#c8c0b6"/><rect x="43" y="16" width="20" height="3" rx="1" fill="#c8c0b6"/><rect x="8" y="29" width="50" height="3" rx="1" fill="#22c55e" opacity="0.5"/><rect x="8" y="35" width="64" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="41" width="56" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="47" width="44" height="3" rx="1" fill="#d6d6d6"/><rect x="4" y="4" width="4" height="48" rx="1" fill="#22c55e"/></svg>`,
+  newsletterTopp: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="7" rx="1" fill="#d6d6d6"/><rect x="8" y="17" width="64" height="12" rx="2" fill="#093e78"/><rect x="8" y="33" width="46" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="39" width="38" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="45" width="42" height="3" rx="1" fill="#d6d6d6"/></svg>`,
+  newsletterMitt: `<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="48" rx="3" fill="#f1f1f1"/><rect x="8" y="7" width="64" height="7" rx="1" fill="#d6d6d6"/><rect x="8" y="17" width="46" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="23" width="38" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="29" width="64" height="12" rx="2" fill="#093e78"/><rect x="8" y="44" width="46" height="3" rx="1" fill="#d6d6d6"/><rect x="8" y="50" width="38" height="3" rx="1" fill="#d6d6d6"/></svg>`,
+};
+
+const formats = [
+  { group:'Startsidan', name:'Liten puff', type:'display', typeLabel:'Display', desc:'Heltäckande banner längst upp på startsidan. Syns direkt vid sidladdning innan besökaren scrollat.', specs:[['Desktop','300×250 px'],['Mobil','300×250 px (Responsiv)']], imgDesktop:'startsida - litenpuff.png', imgMobil:'startsida - litenpuffmobil.png', svg:svgs.toppbanner, cardImg:'startsida - litenpuff.png' },
+  { group:'Startsidan', name:'Stor puff', type:'display', typeLabel:'Display', desc:'Helsidesformat som täcker startsidan vid besöket. Maximalt genomslag för kampanjlansering.', specs:[['Desktop','616×516 px'],['Mobil','300×250 px (Responsiv)']], imgDesktop:'startsida - storpuff.png', imgMobil:'startsida - storpuffmobil.png', svg:svgs.takeover, cardImg:'startsida - storpuff.png' },
+  { group:'Sökresultatet', name:'I resultatlistan', type:'display', typeLabel:'Display', desc:'Annons inbäddad direkt i sökresultatlistan. Visas på position 3, 7 och 15 — hög klickbenägenhet i aktivt sökläge.', specs:[['Desktop','672×280 px'],['Mobil','300×250 px (responsiv)'],['Position','#3, #7, #15 i listan']], imgDesktop:'soksidan - desktop.png', imgMobil:'soksidan - mobil.png', svg:svgs.resultatlista, cardImg:'soksidan - desktop.png' },
+  { group:'Sökresultatet', name:'Sidobanner', type:'display', typeLabel:'Display', desc:'Vertikal banner till höger i sökresultatet. Följer användaren längs hela resultatlistan (sticky).', specs:[['Format','300×600 px'],['Beteende','Sticky scroll'],['Enheter','Desktop']], imgDesktop:'sidobanner-desktop.jpg', imgMobil:'sidobanner-mobil.jpg', svg:svgs.sidobanner },
+  { group:'Sökresultatet', name:'Kartmarkör', type:'display', typeLabel:'Display', desc:'Annons placerad som en markör på kartans yta i sökresultatets kartläge.', specs:[['Format','200×80 px'],['Vy','Kartvy'],['Enheter','Desktop & mobil']], imgDesktop:'kartmarkor-desktop.jpg', imgMobil:'kartmarkor-mobil.jpg', svg:svgs.kartmarkor },
+  { group:'Inspirationssidan', name:'Modul — stor', type:'display', typeLabel:'Display', desc:'Heltäckande displaymodul i inspirationsflödet. Lämplig för bildrik kampanj med eget kreativt material.', specs:[['Format','1080×540 px'],['Enheter','Desktop & mobil']], imgDesktop:'modul-stor-desktop.jpg', imgMobil:'modul-stor-mobil.jpg', svg:svgs.modulStor },
+  { group:'Inspirationssidan', name:'Modul — mellan', type:'display', typeLabel:'Display', desc:'Halvbredd displaymodul i inspirationsflödet. God synlighet bredvid redaktionellt innehåll.', specs:[['Format','540×360 px'],['Enheter','Desktop & mobil']], imgDesktop:'modul-mellan-desktop.jpg', imgMobil:'modul-mellan-mobil.jpg', svg:svgs.modulMellan },
+  { group:'Inspirationssidan', name:'Modul — liten', type:'display', typeLabel:'Display', desc:'Kompakt displaymodul för logotypexponering eller kort budskap i inspirationsflödet.', specs:[['Format','300×250 px'],['Enheter','Desktop & mobil']], imgDesktop:'modul-liten-desktop.jpg', imgMobil:'modul-liten-mobil.jpg', svg:svgs.modulLiten },
+  { group:'Inspirationssidan', name:'Nativeannonsering', type:'native', typeLabel:'Native', desc:'Syns som en artikel i Bovisions inspirationsflöde om hus, hem, guider och tips. Vi erbjuder möjligheten att få artikeln skriven av våra erfarna copywriters — SEO-anpassad med text och bild för att nå er målgrupp.', specs:[['Placering','Inspirationssidan'],['Innehåll','Ni levererar eller vi skriver'],['SEO','Ingår vid köp av skrivtjänst'],['Enheter','Desktop & mobil']], imgDesktop:'native-desktop.jpg', imgMobil:'native-mobil.jpg', svg:svgs.native },
+  { group:'Nyhetsbrevet', name:'Newsletter — toppannons', type:'newsletter', typeLabel:'Nyhetsbrev', desc:'Första annonsplats i Bovisions veckovisa nyhetsbrev. Skickas till prenumeranter i aktiv bostadsprocess.', specs:[['Format','600×200 px'],['Frekvens','Veckovis utskick'],['Enheter','Desktop & mobil']], imgDesktop:'newsletter-topp-desktop.jpg', imgMobil:'newsletter-topp-mobil.jpg', svg:svgs.newsletterTopp },
+  { group:'Nyhetsbrevet', name:'Newsletter — mitt i', type:'newsletter', typeLabel:'Nyhetsbrev', desc:'Annons placerad mitt i nyhetsbrevets innehållsflöde. Läsaren är redan engagerad när annonsen visas.', specs:[['Format','600×120 px'],['Frekvens','Veckovis utskick'],['Enheter','Desktop & mobil']], imgDesktop:'newsletter-mitt-desktop.jpg', imgMobil:'newsletter-mitt-mobil.jpg', svg:svgs.newsletterMitt },
+];
+
+let currentSlide = 0;
+
+function slide(n) {
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  currentSlide = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+
+document.addEventListener('error', function(e) {
+  if (e.target.tagName === 'IMG' && e.target.dataset.ph) {
+    const div = document.createElement('div');
+    div.className = e.target.dataset.ph;
+    div.textContent = e.target.dataset.phText;
+    e.target.replaceWith(div);
+  }
+}, true);
+
+function imgOrPlaceholder(src, isMobile) {
+  const phClass = isMobile ? 'modal-placeholder modal-placeholder--mobile' : 'modal-placeholder';
+  const wrapClass = isMobile ? 'carousel-img-wrap is-mobile' : 'carousel-img-wrap';
+  return { wrapClass, html: `<img src="${src}" alt="" data-ph="${phClass}" data-ph-text="${src}">` };
+}
+
+function buildCards() {
+  const container = document.getElementById('format-cards');
+  const groups = [...new Set(formats.map(f => f.group))];
+  groups.forEach(group => {
+    const groupFormats = formats.filter(f => f.group === group);
+    const div = document.createElement('div');
+    div.className = 'placement-group';
+    div.innerHTML = `<p class="placement-label">${group}</p>
+      <div class="format-card-grid">
+        ${groupFormats.map(f => {
+          const idx = formats.indexOf(f);
+          return `<div class="fcard" data-idx="${idx}">
+            <div class="fcard-illustration${f.cardImg ? ' fcard-illustration--img' : ''}">${f.cardImg ? `<img src="${f.cardImg}" alt="${f.name}" style="width:100%;height:100%;object-fit:contain;object-position:center top;display:block;">` : f.svg}</div>
+            <div class="fcard-top">
+              <span class="fcard-name">${f.name}</span>
+              <span class="format-type type-${f.type}">${f.typeLabel}</span>
+            </div>
+            <p class="fcard-desc">${f.desc}</p>
+            <div class="fcard-specs">
+              ${f.specs.map(s => `<span class="fcard-spec"><strong>${s[0]}:</strong> ${s[1]}</span>`).join('')}
+            </div>
+            <div class="fcard-actions">
+              <button class="btn btn--secondary">Visa förhandsvisning</button>
+              <a href="#offert" class="btn btn--primary" data-format="${f.name}">Skicka offertförfrågan</a>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(div);
+  });
+
+  document.querySelectorAll('.fcard').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-format]')) return;
+      openModal(parseInt(card.dataset.idx));
+    });
+  });
+}
+
+function openModal(idx) {
+  const f = formats[idx];
+  const modal = document.getElementById('format-modal');
+  document.getElementById('modal-title').textContent = f.name;
+  const badge = document.getElementById('modal-badge');
+  badge.textContent = f.typeLabel;
+  badge.className = `format-type type-${f.type}`;
+  document.getElementById('modal-desc').textContent = f.desc;
+  document.getElementById('modal-specs').innerHTML = f.specs
+    .map(s => `<div class="format-spec-row"><span class="spec-label">${s[0]}</span><span class="spec-val">${s[1]}</span></div>`)
+    .join('');
+  const slides = [
+    { label: 'Desktop', ...imgOrPlaceholder(f.imgDesktop, false) },
+    { label: 'Mobil',   ...imgOrPlaceholder(f.imgMobil, true) }
+  ];
+  slides.forEach((s, i) => {
+    const wrap = document.getElementById(`carousel-img-${i}`);
+    wrap.className = s.wrapClass;
+    wrap.innerHTML = s.html;
+  });
+  currentSlide = 0;
+  document.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === 0));
+  document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === 0));
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('format-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('carousel-prev').addEventListener('click', () => slide(currentSlide - 1));
+document.getElementById('carousel-next').addEventListener('click', () => slide(currentSlide + 1));
+document.querySelectorAll('.carousel-dot').forEach(dot => {
+  dot.addEventListener('click', () => slide(parseInt(dot.dataset.slide)));
+});
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('format-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') slide(currentSlide - 1);
+  if (e.key === 'ArrowRight') slide(currentSlide + 1);
+});
+
+buildCards();
+
+document.getElementById('format-cards').addEventListener('click', e => {
+  const offertBtn = e.target.closest('[data-format]');
+  if (offertBtn) {
+    const formatName = offertBtn.dataset.format;
+    const select = document.getElementById('offert-format-select');
+    if (select) {
+      for (let opt of select.options) {
+        if (opt.value === formatName) { select.value = formatName; break; }
+      }
+    }
+  }
+});
+</script>
+
+<!-- AUDIENCE -->
+
+<!-- MÅLGRUPP -->
+<section class="demo-section">
+  <div class="container">
+    <div class="demo-grid">
+      <div class="demo-text">
+        <p class="eyebrow">Målgrupp</p>
+        <h2>Rätt publik för ditt budskap</h2>
+        <p>Bovisions besökare är aktivt i en bostadsprocess — köpmotiverade och i rätt sinnesstämning för att ta till sig din annons.</p>
+      </div>
+      <div class="demo-stats">
+        <div class="demo-stat">
+          <div class="demo-stat-row">
+            <span class="demo-stat-label">Män</span>
+            <span class="demo-stat-num">56%</span>
+          </div>
+          <div class="demo-bar-wrap">
+            <div class="demo-bar" style="width:56%"></div>
+          </div>
+        </div>
+        <div class="demo-stat">
+          <div class="demo-stat-row">
+            <span class="demo-stat-label">Kvinnor</span>
+            <span class="demo-stat-num">44%</span>
+          </div>
+          <div class="demo-bar-wrap">
+            <div class="demo-bar demo-bar--accent" style="width:44%"></div>
+          </div>
+        </div>
+        <div class="demo-stat">
+          <div class="demo-stat-row">
+            <span class="demo-stat-label">Ålder — primär köpargrupp</span>
+            <span class="demo-stat-num">40–65+</span>
+          </div>
+          <div class="demo-bar-wrap">
+            <div class="demo-bar demo-bar--age" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERT FORM -->
+<section id="offert" class="form-section">
+  <div class="container">
+    <div class="form-grid">
+      <div class="form-left">
+        <h2 class="form-heading">Intresserad? <span class="form-heading-orange">Kontakta oss!</span></h2>
+        <p>Vi hjälper dig hitta den annonslösning som passar dina behov.</p>
+      </div>
+      <div class="form-right">
+        <form>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-12) var(--space-16);">
+            <div class="field">
+              <label>Förnamn</label>
+              <input type="text" placeholder="Anna">
+            </div>
+            <div class="field">
+              <label>Efternamn</label>
+              <input type="text" placeholder="Andersson">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-12) var(--space-16);">
+            <div class="field">
+              <label>E-postadress</label>
+              <input type="email" placeholder="anna@foretaget.se">
+            </div>
+            <div class="field">
+              <label>Företag</label>
+              <input type="text" placeholder="Företagets namn">
+            </div>
+          </div>
+          <div class="field">
+            <label>Meddelande <span style="font-weight:400; color:var(--text-caption);">(valfritt)</span></label>
+            <textarea placeholder="Beskriv kampanjens syfte, målgrupp eller tidsperiod..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--cta" style="width:100%; height:48px; font-size:var(--font-size-h6);">Skicka offertförfrågan</button>
+          <p class="form-note">Dina uppgifter används enbart för att hantera din förfrågan.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Bovision — Annonsering</span>
+  <span style="opacity:0.6;">Wireframe v1 · 2025</span>
+</footer>
+
+</body>
+</html>
