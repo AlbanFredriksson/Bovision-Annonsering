@@ -112,55 +112,59 @@
   .btn--outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.07); }
 
   /* ─── DEMOGRAFISEKTION ───────────────────────────────── */
-  .demo-section { background: var(--surface-subtle); }
-  .demo-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-48);
-    align-items: center;
+  .demo-section {
+    background: var(--text-negative);
   }
-  @media (max-width: 680px) { .demo-grid { grid-template-columns: 1fr; } }
-  .demo-text h2 { margin-bottom: var(--space-12); }
-  .demo-text p { max-width: 380px; }
-  .demo-stats {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-24);
+  .demo-section .eyebrow { color: var(--surface-secondary-default); }
+  .demo-intro {
+    text-align: left;
+    margin-bottom: var(--space-48);
   }
-  .demo-stat {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .demo-stat-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .demo-stat-label {
-    font-size: var(--font-size-label);
-    color: var(--text-caption);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .demo-stat-num {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-medium);
+  .demo-intro h2 {
     color: var(--text-title);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-12);
   }
-  .demo-bar-wrap {
-    height: 5px;
-    background: var(--border-greyscale-default);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
+  .demo-intro p {
+    color: var(--text-body);
+    max-width: 520px;
+    margin: 0;
   }
-  .demo-bar {
-    height: 100%;
-    border-radius: var(--radius-pill);
-    background: var(--surface-default);
+  .demo-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-16);
   }
-  .demo-bar--accent { background: var(--surface-accent-default); }
-  .demo-bar--age { background: var(--surface-secondary-default); }
+  @media (max-width: 680px) { .demo-tiles { grid-template-columns: 1fr; } }
+  .demo-tile {
+    background: var(--color-primary-700);
+    border: none;
+    border-radius: var(--radius-m);
+    padding: var(--space-32) var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .demo-tile-num {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-negative);
+    line-height: 1;
+  }
+  .demo-tile-num span {
+    color: var(--text-negative);
+  }
+  .demo-tile-label {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-negative);
+    margin-top: var(--space-4);
+  }
+  .demo-tile-desc {
+    font-size: var(--font-size-label);
+    color: rgba(252,252,252,0.55);
+    line-height: 1.5;
+  }
 
   /* ─── SECTION HEADER ─────────────────────────────────── */
   .section-header { margin-bottom: var(--space-40); }
@@ -182,9 +186,9 @@
     transition: all 0.15s;
   }
   .filter-tab.active {
-    background: var(--surface-default);
+    background: var(--color-primary-700);
     color: var(--text-negative);
-    border-color: var(--surface-default);
+    border-color: var(--color-primary-700);
   }
 
   /* ─── FORMAT PLACEMENT GROUPS ────────────────────────── */
@@ -420,12 +424,23 @@
 
   @media (max-width: 680px) {
     .format-card-grid { gap: 16px; }
-    .modal-overlay { padding: var(--space-16); align-items: flex-end; }
+    .modal-overlay { padding: 0; align-items: flex-end; }
     .modal-box {
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr;
-      max-height: 92vh;
+      max-height: 90vh;
+      height: 90vh;
       border-radius: var(--radius-m) var(--radius-m) 0 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .modal-close {
+      position: fixed;
+      top: calc(10vh + var(--space-16));
+      right: var(--space-16);
+      z-index: 100;
+      background: var(--text-negative);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
     .modal-carousel {
       border-radius: var(--radius-m) var(--radius-m) 0 0;
@@ -903,40 +918,26 @@ document.getElementById('format-cards').addEventListener('click', e => {
 <!-- MÅLGRUPP -->
 <section class="demo-section">
   <div class="container">
-    <div class="demo-grid">
-      <div class="demo-text">
-        <p class="eyebrow">Målgrupp</p>
-        <h2>Rätt publik för ditt budskap</h2>
-        <p>Bovisions besökare är aktivt i en bostadsprocess — köpmotiverade och i rätt sinnesstämning för att ta till sig din annons.</p>
+    <div class="demo-intro">
+      <p class="eyebrow">Målgrupp</p>
+      <h2>Rätt publik för ditt budskap</h2>
+      <p>Bovisions besökare är mitt i ett av livets största ekonomiska beslut — köpmotiverade och i rätt sinnesstämning för att ta till sig din annons.</p>
+    </div>
+    <div class="demo-tiles">
+      <div class="demo-tile">
+        <div class="demo-tile-num">450<span> 000</span></div>
+        <div class="demo-tile-label">Unika besökare per månad</div>
+        <div class="demo-tile-desc">En av Sveriges mest besökta bostadssajter — med publik som aktivt söker sin nästa bostad.</div>
       </div>
-      <div class="demo-stats">
-        <div class="demo-stat">
-          <div class="demo-stat-row">
-            <span class="demo-stat-label">Män</span>
-            <span class="demo-stat-num">56%</span>
-          </div>
-          <div class="demo-bar-wrap">
-            <div class="demo-bar" style="width:56%"></div>
-          </div>
-        </div>
-        <div class="demo-stat">
-          <div class="demo-stat-row">
-            <span class="demo-stat-label">Kvinnor</span>
-            <span class="demo-stat-num">44%</span>
-          </div>
-          <div class="demo-bar-wrap">
-            <div class="demo-bar demo-bar--accent" style="width:44%"></div>
-          </div>
-        </div>
-        <div class="demo-stat">
-          <div class="demo-stat-row">
-            <span class="demo-stat-label">Ålder — primär köpargrupp</span>
-            <span class="demo-stat-num">40–65+</span>
-          </div>
-          <div class="demo-bar-wrap">
-            <div class="demo-bar demo-bar--age" style="width:100%"></div>
-          </div>
-        </div>
+      <div class="demo-tile">
+        <div class="demo-tile-num">72<span>%</span></div>
+        <div class="demo-tile-label">Aktivt i köpprocess</div>
+        <div class="demo-tile-desc">Majoriteten av besökarna utvärderar eller planerar ett bostadsköp just nu — inte passivt surfande.</div>
+      </div>
+      <div class="demo-tile">
+        <div class="demo-tile-num">40<span>–65+</span></div>
+        <div class="demo-tile-label">Primär åldersgrupp</div>
+        <div class="demo-tile-desc">Etablerade köpare med köpkraft — en målgrupp med både beslutskraft och ekonomiska förutsättningar.</div>
       </div>
     </div>
   </div>
